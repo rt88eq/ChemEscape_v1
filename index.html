@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chemistry Escape Room</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="escape-room-container">
+        <!-- The background image -->
+        <img src="assets/Gemini_Generated_Image_tlrmx2tlrmx2tlrm.png" alt="Escape Room Backdrop" class="backdrop">
+
+        <!-- SVG Overlay for clickable regions -->
+        <!-- ViewBox should match the original pixel dimensions of your image -->
+        <svg class="hotspot-overlay" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+            <!-- Visual images for items -->
+            <image id="img-litmus" href="assets/litmus.png" x="50" y="650" width="95" height="34" />
+            <image id="img-testtubes" href="assets/testtube_HCl_2.png" x="500" y="550" width="100" height="129" />
+
+            <!-- Regions mapped from image-map coordinates -->
+            <rect class="hotspot" x="60" y="81" width="320" height="320" data-type="info" data-image="assets/screen.png" />
+            <rect class="hotspot" x="50" y="650" width="95" height="34" data-type="item" data-item-id="litmus" data-info="You picked up the Litmus Paper." data-image="assets/litmus.png" />
+            <rect class="hotspot" x="500" y="550" width="100" height="129" data-type="item" data-item-id="testtubes" data-info="You picked up the Test Tube." data-image="assets/testtube_HCl_3.png" />
+            <rect class="hotspot" x="400" y="270" width="30" height="50" data-type="keypad" data-image="assets/keypad_1.png" />
+            <rect class="hotspot" x="600" y="156" width="30" height="451" data-type="titration-setup" data-image="assets/titration.png" />
+            <rect class="hotspot" x="700" y="410" width="160" height="212" data-type="cauldron-setup" data-image="assets/cauldron.png" />
+            <rect class="hotspot" x="800" y="598" width="145" height="110" data-type="info" data-image="assets/instructions.png" />
+            <rect class="hotspot" x="830" y="312" width="101" height="68" data-type="door-lock" data-info="There must be a reason why it's called Elementary Maths..." data-image="assets/exit_door.png" />
+        </svg>
+    </div>
+
+    <!-- The Dialog Box (Modal) -->
+    <div id="modal-overlay" class="modal-hidden">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <img id="modal-image" src="" alt="Interaction visual" class="modal-image">
+            <div id="modal-text">Default chemistry hint...</div>
+
+            <!-- Keypad Input UI -->
+            <div id="keypad-ui" class="modal-hidden">
+                <p class="keypad-label">Enter Passkey:</p>
+                <input type="text" id="beaker-passkey-input" maxlength="5" placeholder="*****">
+                <button id="submit-passkey">ENTER</button>
+                <p id="keypad-error"></p>
+            </div>
+
+            <!-- Titration Interaction UI -->
+            <div id="titration-ui" class="modal-hidden">
+                <div class="drop-zone" data-accept="beaker" id="drop-burette">Drop Reagent in Burette</div>
+                <div class="drop-zone" data-accept="testtubes" id="drop-conical">Drop Reagent in Conical Flask</div>
+                <button id="titrate-btn" disabled>TITRATE</button>
+            </div>
+
+            <!-- Cauldron Interaction UI -->
+            <div id="cauldron-ui" class="modal-hidden">
+                <div class="drop-zone" data-accept="salt-flask" id="drop-cauldron-salt">Add reactant</div>
+                <div class="drop-zone" data-accept="litmus" id="drop-litmus-test">Test Gas with Litmus</div>
+            </div>
+
+            <!-- Exit Door Passkey UI -->
+            <div id="exit-door-ui" class="modal-hidden">
+                <p class="keypad-label">Enter Password</p>
+                <input type="text" id="exit-passkey-input" maxlength="8" placeholder="ca db">
+                <button id="submit-exit-passkey">UNLOCK</button>
+                <p id="exit-keypad-error"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inventory UI -->
+    <div id="inventory-bar">
+        <span class="inventory-title">INVENTORY:</span>
+        <div id="inventory-list">
+            <!-- Items will appear here -->
+        </div>
+    </div>
+
+    <!-- End Game Overlay -->
+    <div id="end-screen" class="modal-hidden">
+        <div id="end-bg-layer"></div>
+        <div id="end-message"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

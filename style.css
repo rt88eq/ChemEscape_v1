@@ -1,0 +1,270 @@
+/* Global Reset to ensure full screen works */
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Prevents unwanted scrollbars */
+}
+
+/* Container and Backdrop Setup */
+.escape-room-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+.backdrop {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Image fills screen, aspect ratio preserved by cropping */
+}
+
+/* SVG Hotspots Overlay */
+.hotspot-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Matches the image scaling perfectly */
+}
+
+.hotspot {
+    fill: rgba(0, 0, 0, 0); 
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+/* Modal System */
+#modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-hidden {
+    display: none !important;
+}
+
+.modal-content {
+    background: #121d1f;
+    width: 75vw;
+    height: 75vh;
+    padding: 40px;
+    border-radius: 15px;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+    border: 5px solid #2c3e50;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #ffffff; /* Default text color for the whole modal */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#modal-text {
+    color: #00ff00; /* Neon green text */
+    font-family: 'Courier New', Courier, monospace; /* Digital/Lab look */
+    font-size: 1.2rem;
+    line-height: 1.6;
+    text-align: center;
+    margin-top: 15px;
+    text-shadow: 0 0 5px rgba(0, 255, 0, 0.3);
+}
+
+.modal-image {
+    max-width: 100%;
+    max-height: 450px; /* Increased from 300px to make the zoom-in larger */
+    display: block;
+    margin: 0 auto 20px auto;
+}
+
+/* Keypad Styling */
+#keypad-ui {
+    margin-top: 20px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #2c3e50;
+}
+
+.keypad-label {
+    color: #00ff00;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+#beaker-passkey-input {
+    background: #1a1a1a;
+    border: 2px solid #00ff00;
+    color: #00ff00;
+    font-family: 'Courier New', monospace;
+    font-size: 24px;
+    width: 120px;
+    text-align: center;
+    padding: 10px;
+    outline: none;
+}
+
+#submit-passkey {
+    background: #00ff00;
+    color: #000;
+    border: none;
+    padding: 12px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+#keypad-error {
+    color: #ff4d4d;
+    margin-top: 10px;
+    font-size: 14px;
+    min-height: 1em;
+}
+
+/* Exit Door Passkey Styling (reusing keypad styles) */
+#exit-door-ui {
+    margin-top: 20px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #2c3e50;
+}
+
+#exit-passkey-input { /* Specific styling for the exit input */
+    background: #1a1a1a; border: 2px solid #00ff00; color: #00ff00; font-family: 'Courier New', monospace; font-size: 24px; width: 120px; text-align: center; padding: 10px; outline: none;
+}
+
+/* Drag and Drop Zones */
+.drop-zone {
+    border: 2px dashed #00ff00;
+    padding: 15px;
+    margin: 10px;
+    color: #00ff00;
+    background: rgba(0, 255, 0, 0.1);
+    transition: background 0.3s;
+}
+
+.drop-zone.hover {
+    background: rgba(0, 255, 0, 0.3);
+}
+
+#titrate-btn {
+    padding: 15px 30px;
+    background: #27ae60;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+#titrate-btn:disabled {
+    background: #7f8c8d;
+    cursor: not-allowed;
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+/* Inventory UI */
+#inventory-bar {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 60px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    box-sizing: border-box;
+    border-top: 2px solid #00ff00;
+    z-index: 1100; /* Higher than modal-overlay (1000) */
+}
+
+.inventory-title {
+    margin-right: 20px;
+    font-weight: bold;
+    color: #00ff00;
+}
+
+#inventory-list {
+    display: flex;
+    gap: 15px;
+}
+
+.inventory-item {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    border: 2px solid #00ff00;
+    background: #1a1a1a;
+    cursor: grab;
+}
+
+.inventory-item:active {
+    cursor: grabbing;
+}
+
+/* End Game Sequence Overlay */
+#end-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #000000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000; /* Ensure it covers inventory and modals */
+}
+
+#end-bg-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 2s ease-in-out;
+    z-index: -1;
+}
+
+#end-bg-layer.visible {
+    opacity: 1;
+}
+
+#end-message {
+    color: white;
+    font-style: italic;
+    font-size: 2.5rem;
+    text-align: center;
+    max-width: 80%;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+#end-message.visible {
+    opacity: 1;
+}
